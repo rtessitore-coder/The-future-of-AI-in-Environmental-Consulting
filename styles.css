@@ -274,10 +274,10 @@ section + section { margin-top: 3.5rem; }
 }
 .intro {
   max-width: 46rem;
-  text-align: center;
-  padding-block: 0 3.5rem;
+  text-align: left;
+  padding-block: 0 4rem;
 }
-.intro p { margin-inline: auto; }
+.intro p { margin-inline: auto; max-width: none; }
 .record-wrap { padding-block: 4.5rem 5rem; border-top: 1px solid var(--moss); }
 .record-title { text-align: center; font-size: var(--s4); margin-bottom: 2.5rem; }
 .record-big { width: 100%; border-collapse: collapse; }
