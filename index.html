@@ -47,9 +47,9 @@
             <tr><th scope="row">Industry</th><td><span class="v">Environmental consulting services</span></td></tr>
             <tr><th scope="row">Region</th><td><span class="v">United States</span><span class="n">National data</span></td></tr>
             <tr><th scope="row">NAICS code</th><td><span class="v">541620</span><span class="n">Not yet confirmed at census.gov/naics</span></td></tr>
-            <tr><th scope="row">Employment</th><td><span class="v">101,946</span><span class="n">2024, private ownership. Source: BLS QCEW</span></td></tr>
-            <tr><th scope="row">Establishments</th><td><span class="v">15,496</span><span class="n">2024, private ownership. Source: BLS QCEW</span></td></tr>
-            <tr><th scope="row">Average annual pay</th><td><span class="v">$95,572</span><span class="n">2024, private ownership. Source: BLS QCEW</span></td></tr>
+            <tr><th scope="row">Employment</th><td><span class="v count" data-target="101946" data-prefix="">101,946</span><span class="n">2024, private ownership. Source: BLS QCEW</span></td></tr>
+            <tr><th scope="row">Establishments</th><td><span class="v count" data-target="15496" data-prefix="">15,496</span><span class="n">2024, private ownership. Source: BLS QCEW</span></td></tr>
+            <tr><th scope="row">Average annual pay</th><td><span class="v count" data-target="95572" data-prefix="$">$95,572</span><span class="n">2024, private ownership. Source: BLS QCEW</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -73,5 +73,28 @@
       <a href="projects.html">Industry study</a>
     </div>
   </footer>
+<script>
+(function () {
+  var els = document.querySelectorAll('.count');
+  if (!els.length || !('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function fmt(n, p) { return p + Math.round(n).toLocaleString('en-US'); }
+  function run(el) {
+    var t = +el.dataset.target, p = el.dataset.prefix || '', d = 1800, s = null;
+    function step(ts) {
+      if (s === null) s = ts;
+      var k = Math.min((ts - s) / d, 1), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = fmt(t * e, p);
+      if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(t, p);
+    }
+    el.textContent = fmt(0, p);
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
